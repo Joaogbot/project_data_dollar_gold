@@ -1,0 +1,8 @@
+yfinance>=0.2.50
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.8
+mysql-connector-python>=8.4
+SQLAlchemy>=2.0
+python-dotenv>=1.0
+pytest>=8.0
