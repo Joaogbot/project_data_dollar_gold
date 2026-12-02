@@ -1,2 +1,5 @@
--- Apaga o banco inteiro, incluindo o histórico de preços
-DROP DATABASE IF EXISTS monitor_economico;
+DROP SCHEMA IF EXISTS raw CASCADE;
+DROP SCHEMA IF EXISTS analytics CASCADE;
+DROP SCHEMA IF EXISTS analytics_staging CASCADE;
+DROP SCHEMA IF EXISTS analytics_marts CASCADE;
+DROP SCHEMA IF EXISTS analytics_seeds CASCADE;

@@ -9,6 +9,7 @@ on:
     paths:
       - "src/**"
       - "sql/**"
+      - "dbt/**"
       - "tests/**"
       - "requirements.txt"
       - ".github/workflows/**"
@@ -21,25 +22,26 @@ jobs:
     runs-on: ubuntu-latest
 
     services:
-      mysql:
-        image: mysql:8.0
+      postgres:
+        image: postgres:16
         env:
-          MYSQL_ROOT_PASSWORD: ci_password
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: monitor_economico
         ports:
-          - 3306:3306
+          - 5432:5432
         options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci_password"
+          --health-cmd="pg_isready -U postgres"
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
 
     env:
-      DB_HOST: 127.0.0.1
-      DB_PORT: 3306
-      DB_USER: root
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_USER: postgres
       DB_PASSWORD: ci_password
       DB_NAME: monitor_economico
-      PERIODO_HISTORICO: 5y
+      PGPASSWORD: ci_password
 
     steps:
       - uses: actions/checkout@v4
@@ -52,26 +54,23 @@ jobs:
       - name: Instalar dependências
         run: pip install -r requirements.txt
 
-      - name: Testes
+      - name: Testes unitários
         run: pytest -q
 
-      - name: Criar banco
-        run: mysql -h 127.0.0.1 -uroot -p"$DB_PASSWORD" < sql/schema.sql
+      - name: Criar tabelas
+        run: psql -h localhost -U postgres -d monitor_economico -f sql/schema.sql
 
-      - name: Ingestão (Yahoo Finance -> MySQL)
-        run: python src/ingestao.py
-
-      - name: Análise (gráfico + métricas)
-        run: python src/analise.py
+      - name: Pipeline (ingestão, dbt build, gráficos e exportação)
+        run: python src/pipeline.py
 
       - name: Publicar resultados
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add resultados/
+          git add resultados/ dados/
           if git diff --cached --quiet; then
             echo "Resultados sem alteração."
           else
-            git commit -m "Atualiza resultados da análise [skip ci]"
+            git commit -m "Atualiza dados e resultados [skip ci]"
             git push
           fi

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_yahoo__cotacoes
+    description: Cotações do Yahoo Finance com código padronizado da série.
+    columns:
+      - name: codigo
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["dolar_yahoo", "ouro_usd"]
+      - name: valor
+        data_tests:
+          - not_null
+          - positivo
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: ["codigo", "data"]
+
+  - name: stg_bcb__ptax
+    description: PTAX oficial do Banco Central, compra e venda.
+    columns:
+      - name: data
+        data_tests:
+          - unique
+          - not_null
+      - name: cotacao_venda
+        data_tests:
+          - not_null
+          - entre:
+              arguments:
+                minimo: 1
+                maximo: 20
+      - name: cotacao_compra
+        data_tests:
+          - entre:
+              arguments:
+                minimo: 1
+                maximo: 20

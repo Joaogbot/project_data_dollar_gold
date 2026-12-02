@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: fct_cotacoes_diarias
+    description: >
+      Uma linha por dia com dólar PTAX, dólar Yahoo, ouro em US$ e ouro em R$.
+      Só entram os dias em que há PTAX e cotação do ouro.
+    columns:
+      - name: data
+        data_tests:
+          - unique
+          - not_null
+      - name: dolar_ptax
+        data_tests:
+          - not_null
+          - entre:
+              arguments:
+                minimo: 1
+                maximo: 20
+      - name: ouro_usd
+        data_tests:
+          - not_null
+          - entre:
+              arguments:
+                minimo: 200
+                maximo: 20000
+      - name: ouro_brl
+        data_tests:
+          - not_null
+          - positivo
+
+  - name: fct_series_diarias
+    description: >
+      Formato longo (data x série) com valor, retorno diário, índice base 100 e drawdown.
+      Camada principal do dashboard.
+    columns:
+      - name: codigo
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('series')
+                field: codigo
+      - name: indice_base100
+        data_tests:
+          - not_null
+          - positivo
+      - name: drawdown
+        data_tests:
+          - not_null
+          - entre:
+              arguments:
+                minimo: -1
+                maximo: 0
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: ["data", "codigo"]
+
+  - name: fct_correlacao_movel
+    description: Correlação móvel entre os retornos diários do dólar PTAX e do ouro em US$.
+    columns:
+      - name: data
+        data_tests:
+          - unique
+          - not_null
+      - name: correlacao_movel
+        data_tests:
+          - not_null
+          - entre:
+              arguments:
+                minimo: -1
+                maximo: 1
+
+  - name: fct_retornos_mensais
+    description: Retorno mensal de cada série, a partir do último fechamento de cada mês.
+    columns:
+      - name: mes_numero
+        data_tests:
+          - entre:
+              arguments:
+                minimo: 1
+                maximo: 12
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: ["codigo", "mes"]
+
+  - name: fct_comparacao_fontes
+    description: Diferença diária entre o dólar do Yahoo Finance e a PTAX oficial.
+    columns:
+      - name: data
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_resumo_series
+    description: Retorno, volatilidade, drawdown máximo e correlação com o dólar de cada série.
+    columns:
+      - name: codigo
+        data_tests:
+          - unique
+          - not_null
+      - name: correlacao_com_dolar
+        data_tests:
+          - entre:
+              arguments:
+                minimo: -1
+                maximo: 1

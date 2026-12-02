@@ -1,0 +1,44 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Dados brutos carregados pelo script de ingestão.
+    schema: raw
+    config:
+      loaded_at_field: carregado_em
+      freshness:
+        warn_after: {count: 3, period: day}
+        error_after: {count: 8, period: day}
+    tables:
+      - name: cotacoes_yahoo
+        description: Fechamentos diários do Yahoo Finance (USDBRL=X e GC=F).
+        columns:
+          - name: ticker
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: ["USDBRL=X", "GC=F"]
+          - name: data
+            data_tests:
+              - not_null
+          - name: fechamento
+            data_tests:
+              - not_null
+              - positivo
+        data_tests:
+          - combinacao_unica:
+              arguments:
+                colunas: ["ticker", "data"]
+
+      - name: ptax_bcb
+        description: PTAX diária do Banco Central (SGS 1 = venda, SGS 10813 = compra).
+        columns:
+          - name: data
+            data_tests:
+              - unique
+              - not_null
+          - name: cotacao_venda
+            data_tests:
+              - not_null
+              - positivo

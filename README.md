@@ -2,74 +2,124 @@
 
 [![Pipeline](https://github.com/Joaogbot/project_data_dollar_gold/actions/workflows/pipeline.yml/badge.svg)](https://github.com/Joaogbot/project_data_dollar_gold/actions/workflows/pipeline.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![dbt](https://img.shields.io/badge/dbt-1.10+-FF694B?logo=dbt&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 
 > **Pergunta:** para o investidor brasileiro, o ouro protege contra a alta do dólar?
 
-Pipeline de dados que coleta diariamente as cotações do dólar e do ouro, grava em um banco MySQL e gera uma análise comparativa de retorno, risco e correlação entre os ativos.
+Pipeline de dados que coleta a cotação oficial do dólar (PTAX, Banco Central) e o preço do ouro, transforma os dados com dbt em um PostgreSQL, valida a qualidade com testes automatizados e gera uma análise de retorno, risco e correlação entre os ativos. O pipeline roda sozinho toda semana e publica os resultados neste repositório.
 
-![Resultado da análise](resultados/resultado_mercado.png)
+![Evolução dólar x ouro](resultados/resultado_mercado.png)
 
 ## O que o projeto faz
 
-1. **Coleta** os fechamentos diários do dólar (`USDBRL=X`) e do ouro (`GC=F`) no Yahoo Finance.
-2. **Carrega** os dados no MySQL de forma idempotente: rodar a carga de novo atualiza os valores, sem duplicar.
-3. **Modela** uma view analítica que junta os dois ativos por data e calcula o **ouro em reais**, que é o preço que o investidor brasileiro realmente paga.
-4. **Analisa** as três séries:
-   - evolução em base 100, para comparar ativos com escalas diferentes;
-   - retorno total e anualizado;
-   - volatilidade anualizada;
-   - drawdown máximo, a maior queda a partir de um pico;
-   - correlação móvel entre os retornos diários do dólar e do ouro.
-5. **Atualiza sozinho:** um workflow do GitHub Actions sobe um MySQL temporário, roda os testes e o pipeline completo toda segunda-feira e publica o gráfico e as métricas atualizados neste repositório.
+1. **Coleta** os fechamentos diários de duas fontes:
+   - **Banco Central (API SGS):** PTAX de compra e venda, o câmbio oficial;
+   - **Yahoo Finance:** ouro (`GC=F`) e dólar (`USDBRL=X`), usado para comparar com a PTAX.
+2. **Carrega** os dados brutos no PostgreSQL de forma idempotente (`ON CONFLICT DO UPDATE`).
+3. **Transforma** com dbt, em camadas: staging padroniza as fontes e os marts calculam as métricas em SQL, com funções de janela.
+4. **Valida** a qualidade dos dados com 53 testes do dbt, além do teste de atualização das fontes.
+5. **Analisa** as três séries (dólar PTAX, ouro em US$ e ouro em R$):
+   - evolução em base 100;
+   - retorno total e anualizado, volatilidade anualizada e drawdown máximo;
+   - correlação móvel de 60 dias entre os retornos diários;
+   - retornos mensais.
+6. **Publica** quatro gráficos e exporta os marts em CSV para consumo em ferramentas de BI.
+
+## Resultados
+
+| Drawdown | Retornos mensais do ouro em R$ |
+|---|---|
+| ![Drawdown](resultados/drawdown.png) | ![Retornos mensais](resultados/retornos_mensais_ouro_brl.png) |
+
+**Qualidade dos dados:** diferença diária entre o dólar do Yahoo Finance e a PTAX oficial.
+
+![PTAX x Yahoo](resultados/qualidade_ptax_yahoo.png)
 
 ## Arquitetura
 
 ```mermaid
 flowchart LR
-    A[Yahoo Finance<br/>yfinance] -->|ingestao.py| B[(MySQL<br/>historico_precos)]
-    B --> C[View<br/>vw_comparativo_mercado]
-    C -->|analise.py| D[Gráfico PNG]
-    C -->|analise.py| E[Resumo CSV]
-    F[GitHub Actions<br/>toda segunda] -.->|executa| A
+    subgraph Fontes
+        A[Banco Central<br/>API SGS · PTAX]
+        B[Yahoo Finance<br/>ouro e dólar]
+    end
+    subgraph PostgreSQL
+        C[(raw)]
+        D[staging<br/>views]
+        E[marts<br/>tabelas]
+    end
+    A -->|ingestao.py| C
+    B -->|ingestao.py| C
+    C -->|dbt| D -->|dbt| E
+    E -->|analise.py| F[Gráficos PNG]
+    E -->|exportar.py| G[CSV para BI]
+    H[GitHub Actions<br/>toda segunda] -.->|executa| A
 ```
 
-### Modelo de dados
+### Modelos dbt
 
-| Tabela / View | Conteúdo |
+| Camada | Modelo | Conteúdo |
+|---|---|---|
+| staging | `stg_bcb__ptax` | PTAX de compra e venda |
+| staging | `stg_yahoo__cotacoes` | cotações do Yahoo com código padronizado |
+| seed | `series` | cadastro das séries (nome, unidade, ordem) |
+| marts | `fct_cotacoes_diarias` | uma linha por dia: PTAX, dólar Yahoo, ouro em US$ e ouro em R$ |
+| marts | `fct_series_diarias` | formato longo com retorno diário, índice base 100 e drawdown |
+| marts | `fct_correlacao_movel` | correlação móvel dos retornos do dólar e do ouro |
+| marts | `fct_retornos_mensais` | retorno mensal de cada série |
+| marts | `fct_comparacao_fontes` | diferença diária entre o dólar do Yahoo e a PTAX |
+| marts | `mart_resumo_series` | retorno, volatilidade, drawdown máximo e correlação com o dólar |
+
+### Testes de qualidade de dados
+
+| Tipo | O que verifica |
 |---|---|
-| `ativos` | cadastro dos ativos (ticker, nome, unidade) |
-| `historico_precos` | um fechamento por ativo por dia, com chave única `(ativo_id, data_preco)` |
-| `vw_comparativo_mercado` | dólar, ouro em US$ e ouro em R$ lado a lado, por data |
+| Unicidade | uma cotação por data e por série, em todas as camadas |
+| Nulos | nenhum preço, data ou código faltando |
+| Faixa de valores | PTAX entre R$ 1 e R$ 20, ouro entre US$ 200 e US$ 20.000, correlação entre −1 e 1, drawdown entre −100% e 0% |
+| Integridade referencial | toda série dos marts existe no cadastro |
+| Valores aceitos | apenas os tickers e códigos esperados |
+| Atualização | fontes carregadas há no máximo 3 dias (alerta) ou 8 dias (erro) e último dado com no máximo 10 dias |
+| Continuidade | nenhuma lacuna maior que 10 dias na série |
+| Consistência entre fontes | dólar do Yahoo a no máximo 3% da PTAX oficial |
+| Regras de negócio | ouro em R$ = ouro em US$ × PTAX; todo índice começa em 100 |
+
+Os testes genéricos `positivo`, `entre` e `combinacao_unica` foram escritos no próprio projeto, sem pacotes externos.
 
 ## Estrutura
 
 ```
 ├── .github/workflows/
-│   └── pipeline.yml      # testes + pipeline completo agendado
+│   └── pipeline.yml          # testes + pipeline completo agendado
+├── dbt/
+│   ├── models/staging/       # padronização das fontes
+│   ├── models/marts/         # métricas e tabelas de análise
+│   ├── seeds/                # cadastro das séries
+│   └── tests/                # testes genéricos e regras de negócio
 ├── sql/
-│   ├── schema.sql        # tabelas, ativos iniciais e view analítica
-│   └── reset.sql         # apaga o banco (uso manual)
+│   └── schema.sql            # camada raw
 ├── src/
-│   ├── config.py         # configuração lida do .env
-│   ├── ingestao.py       # coleta + carga (UPSERT)
-│   └── analise.py        # métricas + gráfico
-├── tests/
-│   └── test_pipeline.py  # testes das transformações, sem rede e sem banco
-├── resultados/           # gráfico e CSV gerados
-├── .env.example
-└── requirements.txt
+│   ├── ingestao.py           # coleta Banco Central e Yahoo Finance
+│   ├── analise.py            # gráficos
+│   ├── exportar.py           # CSVs para BI
+│   └── pipeline.py           # orquestra todas as etapas
+├── tests/                    # testes unitários (pytest)
+├── resultados/               # gráficos gerados
+└── dados/                    # marts exportados em CSV
 ```
 
 ## Decisões técnicas
 
-- **Carga idempotente:** a chave única `(ativo_id, data_preco)` com `ON DUPLICATE KEY UPDATE` permite reprocessar qualquer período sem duplicar linhas.
-- **Correlação de retornos, não de preços:** duas séries com tendência parecem correlacionadas mesmo sem relação real (correlação espúria). Por isso a correlação é calculada sobre os retornos diários.
-- **Base 100 em vez de eixo duplo:** gráficos com dois eixos Y induzem a conclusões falsas, porque a escala de cada eixo é arbitrária. Na base 100 todas as séries partem do mesmo ponto.
-- **`DECIMAL(18,4)` para preços:** evita os erros de arredondamento do `FLOAT`.
-- **Credenciais fora do código:** lidas de um `.env` que não é versionado.
-- **Pipeline reprodutível:** o GitHub Actions recria o banco do zero a cada execução, o que garante que o projeto roda em qualquer máquina só com o que está no repositório.
+- **PTAX como dólar oficial:** a análise usa a taxa do Banco Central, a referência de mercado no Brasil. O Yahoo Finance fica como segunda fonte, e a comparação entre as duas vira um teste de qualidade.
+- **Métricas em SQL, no dbt:** retorno, drawdown, correlação móvel e volatilidade são calculados com funções de janela no PostgreSQL. Assim as regras ficam versionadas, testadas e documentadas em um só lugar, e o Python só desenha.
+- **Formato longo no mart principal:** `fct_series_diarias` tem uma linha por data e série, o que facilita filtros e legendas em ferramentas de BI.
+- **Carga idempotente:** reprocessar qualquer período atualiza os valores sem duplicar linhas.
+- **Correlação de retornos, não de preços:** duas séries com tendência parecem correlacionadas mesmo sem relação real (correlação espúria).
+- **Base 100 em vez de eixo duplo:** com dois eixos Y a escala de cada um é arbitrária e induz a conclusões falsas.
+- **`NUMERIC` para preços:** evita os erros de arredondamento de ponto flutuante.
+- **Pipeline reprodutível:** o GitHub Actions recria o banco do zero a cada execução e falha se qualquer teste de qualidade falhar.
 
 ## Autor
 

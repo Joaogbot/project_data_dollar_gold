@@ -1,0 +1,16 @@
+version: 2
+
+seeds:
+  - name: series
+    description: Cadastro das séries analisadas, com nome de exibição e ordem.
+    config:
+      column_types:
+        codigo: varchar(20)
+        nome: varchar(50)
+        unidade: varchar(3)
+        ordem: integer
+    columns:
+      - name: codigo
+        data_tests:
+          - unique
+          - not_null

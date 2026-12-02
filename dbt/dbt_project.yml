@@ -1,0 +1,30 @@
+name: monitor_economico
+version: "1.0.0"
+config-version: 2
+profile: monitor_economico
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  janela_correlacao: 60
+  dias_uteis_ano: 252
+  divergencia_maxima_pct: 3
+  lacuna_maxima_dias: 10
+  defasagem_maxima_dias: 10
+
+models:
+  monitor_economico:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  monitor_economico:
+    +schema: seeds

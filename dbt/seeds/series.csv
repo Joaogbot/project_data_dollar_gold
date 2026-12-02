@@ -1,0 +1,4 @@
+codigo,nome,unidade,ordem
+dolar_ptax,Dólar (PTAX),BRL,1
+ouro_usd,Ouro em US$,USD,2
+ouro_brl,Ouro em R$,BRL,3
