@@ -1,0 +1,181 @@
+codigo,serie,ordem,mes,ano,mes_numero,retorno_mensal
+dolar_ptax,Dólar (PTAX),1,2022-01-01,2022,1,-0.039978
+ouro_usd,Ouro em US$,2,2022-01-01,2022,1,-0.018375
+ouro_brl,Ouro em R$,3,2022-01-01,2022,1,-0.057619
+dolar_ptax,Dólar (PTAX),1,2022-02-01,2022,2,-0.040691
+ouro_usd,Ouro em US$,2,2022-02-01,2022,2,0.051588
+ouro_brl,Ouro em R$,3,2022-02-01,2022,2,0.008797
+dolar_ptax,Dólar (PTAX),1,2022-03-01,2022,3,-0.078141
+ouro_usd,Ouro em US$,2,2022-03-01,2022,3,0.032634
+ouro_brl,Ouro em R$,3,2022-03-01,2022,3,-0.048057
+dolar_ptax,Dólar (PTAX),1,2022-04-01,2022,4,0.038267
+ouro_usd,Ouro em US$,2,2022-04-01,2022,4,-0.019239
+ouro_brl,Ouro em R$,3,2022-04-01,2022,4,0.018291
+dolar_ptax,Dólar (PTAX),1,2022-05-01,2022,5,-0.038666
+ouro_usd,Ouro em US$,2,2022-05-01,2022,5,-0.036094
+ouro_brl,Ouro em R$,3,2022-05-01,2022,5,-0.073364
+dolar_ptax,Dólar (PTAX),1,2022-06-01,2022,6,0.107657
+ouro_usd,Ouro em US$,2,2022-06-01,2022,6,-0.019211
+ouro_brl,Ouro em R$,3,2022-06-01,2022,6,0.086379
+dolar_ptax,Dólar (PTAX),1,2022-07-01,2022,7,-0.009469
+ouro_usd,Ouro em US$,2,2022-07-01,2022,7,-0.024567
+ouro_brl,Ouro em R$,3,2022-07-01,2022,7,-0.033804
+dolar_ptax,Dólar (PTAX),1,2022-08-01,2022,8,-0.001812
+ouro_usd,Ouro em US$,2,2022-08-01,2022,8,-0.020818
+ouro_brl,Ouro em R$,3,2022-08-01,2022,8,-0.022592
+dolar_ptax,Dólar (PTAX),1,2022-09-01,2022,9,0.043947
+ouro_usd,Ouro em US$,2,2022-09-01,2022,9,-0.031398
+ouro_brl,Ouro em R$,3,2022-09-01,2022,9,0.011169
+dolar_ptax,Dólar (PTAX),1,2022-10-01,2022,10,-0.02767
+ouro_usd,Ouro em US$,2,2022-10-01,2022,10,-0.01872
+ouro_brl,Ouro em R$,3,2022-10-01,2022,10,-0.045872
+dolar_ptax,Dólar (PTAX),1,2022-11-01,2022,11,0.007057
+ouro_usd,Ouro em US$,2,2022-11-01,2022,11,0.06418
+ouro_brl,Ouro em R$,3,2022-11-01,2022,11,0.07169
+dolar_ptax,Dólar (PTAX),1,2022-12-01,2022,12,-0.014431
+ouro_usd,Ouro em US$,2,2022-12-01,2022,12,0.045934
+ouro_brl,Ouro em R$,3,2022-12-01,2022,12,0.030839
+dolar_ptax,Dólar (PTAX),1,2023-01-01,2023,1,-0.022692
+ouro_usd,Ouro em US$,2,2023-01-01,2023,1,0.056566
+ouro_brl,Ouro em R$,3,2023-01-01,2023,1,0.03259
+dolar_ptax,Dólar (PTAX),1,2023-02-01,2023,2,0.021277
+ouro_usd,Ouro em US$,2,2023-02-01,2023,2,-0.048095
+ouro_brl,Ouro em R$,3,2023-02-01,2023,2,-0.027841
+dolar_ptax,Dólar (PTAX),1,2023-03-01,2023,3,-0.024463
+ouro_usd,Ouro em US$,2,2023-03-01,2023,3,0.072031
+ouro_brl,Ouro em R$,3,2023-03-01,2023,3,0.045806
+dolar_ptax,Dólar (PTAX),1,2023-04-01,2023,4,-0.015688
+ouro_usd,Ouro em US$,2,2023-04-01,2023,4,0.015287
+ouro_brl,Ouro em R$,3,2023-04-01,2023,4,-0.000641
+dolar_ptax,Dólar (PTAX),1,2023-05-01,2023,5,0.019037
+ouro_usd,Ouro em US$,2,2023-05-01,2023,5,-0.017608
+ouro_brl,Ouro em R$,3,2023-05-01,2023,5,0.001094
+dolar_ptax,Dólar (PTAX),1,2023-06-01,2023,6,-0.054299
+ouro_usd,Ouro em US$,2,2023-06-01,2023,6,-0.017567
+ouro_brl,Ouro em R$,3,2023-06-01,2023,6,-0.070912
+dolar_ptax,Dólar (PTAX),1,2023-07-01,2023,7,-0.016123
+ouro_usd,Ouro em US$,2,2023-07-01,2023,7,0.021302
+ouro_brl,Ouro em R$,3,2023-07-01,2023,7,0.004836
+dolar_ptax,Dólar (PTAX),1,2023-08-01,2023,8,0.038047
+ouro_usd,Ouro em US$,2,2023-08-01,2023,8,-0.002334
+ouro_brl,Ouro em R$,3,2023-08-01,2023,8,0.035623
+dolar_ptax,Dólar (PTAX),1,2023-09-01,2023,9,0.017412
+ouro_usd,Ouro em US$,2,2023-09-01,2023,9,-0.050766
+ouro_brl,Ouro em R$,3,2023-09-01,2023,9,-0.034237
+dolar_ptax,Dólar (PTAX),1,2023-10-01,2023,10,0.009965
+ouro_usd,Ouro em US$,2,2023-10-01,2023,10,0.068699
+ouro_brl,Ouro em R$,3,2023-10-01,2023,10,0.079349
+dolar_ptax,Dólar (PTAX),1,2023-11-01,2023,11,-0.024123
+ouro_usd,Ouro em US$,2,2023-11-01,2023,11,0.021963
+ouro_brl,Ouro em R$,3,2023-11-01,2023,11,-0.00269
+dolar_ptax,Dólar (PTAX),1,2023-12-01,2023,12,-0.019086
+ouro_usd,Ouro em US$,2,2023-12-01,2023,12,0.016535
+ouro_brl,Ouro em R$,3,2023-12-01,2023,12,-0.002866
+dolar_ptax,Dólar (PTAX),1,2024-01-01,2024,1,0.023176
+ouro_usd,Ouro em US$,2,2024-01-01,2024,1,-0.011295
+ouro_brl,Ouro em R$,3,2024-01-01,2024,1,0.011619
+dolar_ptax,Dólar (PTAX),1,2024-02-01,2024,2,0.006016
+ouro_usd,Ouro em US$,2,2024-02-01,2024,2,0.003076
+ouro_brl,Ouro em R$,3,2024-02-01,2024,2,0.00911
+dolar_ptax,Dólar (PTAX),1,2024-03-01,2024,3,0.002589
+ouro_usd,Ouro em US$,2,2024-03-01,2024,3,0.079184
+ouro_brl,Ouro em R$,3,2024-03-01,2024,3,0.081977
+dolar_ptax,Dólar (PTAX),1,2024-04-01,2024,4,0.035147
+ouro_usd,Ouro em US$,2,2024-04-01,2024,4,0.038559
+ouro_brl,Ouro em R$,3,2024-04-01,2024,4,0.075061
+dolar_ptax,Dólar (PTAX),1,2024-05-01,2024,5,0.013496
+ouro_usd,Ouro em US$,2,2024-05-01,2024,5,0.008685
+ouro_brl,Ouro em R$,3,2024-05-01,2024,5,0.022298
+dolar_ptax,Dólar (PTAX),1,2024-06-01,2024,6,0.060535
+ouro_usd,Ouro em US$,2,2024-06-01,2024,6,0.007189
+ouro_brl,Ouro em R$,3,2024-06-01,2024,6,0.068159
+dolar_ptax,Dólar (PTAX),1,2024-07-01,2024,7,0.018565
+ouro_usd,Ouro em US$,2,2024-07-01,2024,7,0.037143
+ouro_brl,Ouro em R$,3,2024-07-01,2024,7,0.056398
+dolar_ptax,Dólar (PTAX),1,2024-08-01,2024,8,-0.001042
+ouro_usd,Ouro em US$,2,2024-08-01,2024,8,0.041665
+ouro_brl,Ouro em R$,3,2024-08-01,2024,8,0.040579
+dolar_ptax,Dólar (PTAX),1,2024-09-01,2024,9,-0.036791
+ouro_usd,Ouro em US$,2,2024-09-01,2024,9,0.052144
+ouro_brl,Ouro em R$,3,2024-09-01,2024,9,0.013435
+dolar_ptax,Dólar (PTAX),1,2024-10-01,2024,10,0.060535
+ouro_usd,Ouro em US$,2,2024-10-01,2024,10,0.033805
+ouro_brl,Ouro em R$,3,2024-10-01,2024,10,0.096386
+dolar_ptax,Dólar (PTAX),1,2024-11-01,2024,11,0.047699
+ouro_usd,Ouro em US$,2,2024-11-01,2024,11,-0.033572
+ouro_brl,Ouro em R$,3,2024-11-01,2024,11,0.012526
+dolar_ptax,Dólar (PTAX),1,2024-12-01,2024,12,0.022929
+ouro_usd,Ouro em US$,2,2024-12-01,2024,12,-0.006022
+ouro_brl,Ouro em R$,3,2024-12-01,2024,12,0.016769
+dolar_ptax,Dólar (PTAX),1,2025-01-01,2025,1,-0.058492
+ouro_usd,Ouro em US$,2,2025-01-01,2025,1,0.064938
+ouro_brl,Ouro em R$,3,2025-01-01,2025,1,0.002648
+dolar_ptax,Dólar (PTAX),1,2025-02-01,2025,2,0.003207
+ouro_usd,Ouro em US$,2,2025-02-01,2025,2,0.0128
+ouro_brl,Ouro em R$,3,2025-02-01,2025,2,0.016049
+dolar_ptax,Dólar (PTAX),1,2025-03-01,2025,3,-0.018226
+ouro_usd,Ouro em US$,2,2025-03-01,2025,3,0.096296
+ouro_brl,Ouro em R$,3,2025-03-01,2025,3,0.076315
+dolar_ptax,Dólar (PTAX),1,2025-04-01,2025,4,-0.014176
+ouro_usd,Ouro em US$,2,2025-04-01,2025,4,0.06286
+ouro_brl,Ouro em R$,3,2025-04-01,2025,4,0.047793
+dolar_ptax,Dólar (PTAX),1,2025-05-01,2025,5,0.008462
+ouro_usd,Ouro em US$,2,2025-05-01,2025,5,-0.009099
+ouro_brl,Ouro em R$,3,2025-05-01,2025,5,-0.000714
+dolar_ptax,Dólar (PTAX),1,2025-06-01,2025,6,-0.044073
+ouro_usd,Ouro em US$,2,2025-06-01,2025,6,0.005716
+ouro_brl,Ouro em R$,3,2025-06-01,2025,6,-0.038609
+dolar_ptax,Dólar (PTAX),1,2025-07-01,2025,7,0.026571
+ouro_usd,Ouro em US$,2,2025-07-01,2025,7,-0.004384
+ouro_brl,Ouro em R$,3,2025-07-01,2025,7,0.022071
+dolar_ptax,Dólar (PTAX),1,2025-08-01,2025,8,-0.031363
+ouro_usd,Ouro em US$,2,2025-08-01,2025,8,0.067685
+ouro_brl,Ouro em R$,3,2025-08-01,2025,8,0.034199
+dolar_ptax,Dólar (PTAX),1,2025-09-01,2025,9,-0.019866
+ouro_usd,Ouro em US$,2,2025-09-01,2025,9,0.101561
+ouro_brl,Ouro em R$,3,2025-09-01,2025,9,0.079678
+dolar_ptax,Dólar (PTAX),1,2025-10-01,2025,10,0.012353
+ouro_usd,Ouro em US$,2,2025-10-01,2025,10,0.031834
+ouro_brl,Ouro em R$,3,2025-10-01,2025,10,0.04458
+dolar_ptax,Dólar (PTAX),1,2025-11-01,2025,11,-0.009379
+ouro_usd,Ouro em US$,2,2025-11-01,2025,11,0.064657
+ouro_brl,Ouro em R$,3,2025-11-01,2025,11,0.054671
+dolar_ptax,Dólar (PTAX),1,2025-12-01,2025,12,0.03161
+ouro_usd,Ouro em US$,2,2025-12-01,2025,12,0.020259
+ouro_brl,Ouro em R$,3,2025-12-01,2025,12,0.052509
+dolar_ptax,Dólar (PTAX),1,2026-01-01,2026,1,-0.049487
+ouro_usd,Ouro em US$,2,2026-01-01,2026,1,0.093064
+ouro_brl,Ouro em R$,3,2026-01-01,2026,1,0.038971
+dolar_ptax,Dólar (PTAX),1,2026-02-01,2026,2,-0.015411
+ouro_usd,Ouro em US$,2,2026-02-01,2026,2,0.105962
+ouro_brl,Ouro em R$,3,2026-02-01,2026,2,0.088918
+dolar_ptax,Dólar (PTAX),1,2026-03-01,2026,3,0.013574
+ouro_usd,Ouro em US$,2,2026-03-01,2026,3,-0.114389
+ouro_brl,Ouro em R$,3,2026-03-01,2026,3,-0.102367
+dolar_ptax,Dólar (PTAX),1,2026-04-01,2026,4,-0.04422
+ouro_usd,Ouro em US$,2,2026-04-01,2026,4,-0.003873
+ouro_brl,Ouro em R$,3,2026-04-01,2026,4,-0.047921
+dolar_ptax,Dólar (PTAX),1,2026-05-01,2026,5,0.013691
+ouro_usd,Ouro em US$,2,2026-05-01,2026,5,-0.007906
+ouro_brl,Ouro em R$,3,2026-05-01,2026,5,0.005677
+dolar_ptax,Dólar (PTAX),1,2026-06-01,2026,6,0.023671
+ouro_usd,Ouro em US$,2,2026-06-01,2026,6,-0.120727
+ouro_brl,Ouro em R$,3,2026-06-01,2026,6,-0.099914
+dolar_ptax,Dólar (PTAX),1,2026-07-01,2026,7,-0.019182
+ouro_usd,Ouro em US$,2,2026-07-01,2026,7,0.016962
+ouro_brl,Ouro em R$,3,2026-07-01,2026,7,-0.002546
+dolar_ptax,Dólar (PTAX),1,2026-08-01,2026,8,0.020542
+ouro_usd,Ouro em US$,2,2026-08-01,2026,8,0.091186
+ouro_brl,Ouro em R$,3,2026-08-01,2026,8,0.113601
+dolar_ptax,Dólar (PTAX),1,2026-09-01,2026,9,-0.000135
+ouro_usd,Ouro em US$,2,2026-09-01,2026,9,-0.065782
+ouro_brl,Ouro em R$,3,2026-09-01,2026,9,-0.065907
+dolar_ptax,Dólar (PTAX),1,2026-10-01,2026,10,0.046382
+ouro_usd,Ouro em US$,2,2026-10-01,2026,10,-0.068742
+ouro_brl,Ouro em R$,3,2026-10-01,2026,10,-0.025548
+dolar_ptax,Dólar (PTAX),1,2026-11-01,2026,11,0.023777
+ouro_usd,Ouro em US$,2,2026-11-01,2026,11,-0.059786
+ouro_brl,Ouro em R$,3,2026-11-01,2026,11,-0.037431
+dolar_ptax,Dólar (PTAX),1,2026-12-01,2026,12,0.003333
+ouro_usd,Ouro em US$,2,2026-12-01,2026,12,-0.010393
+ouro_brl,Ouro em R$,3,2026-12-01,2026,12,-0.007095
