@@ -1,4 +1,4 @@
 serie,codigo,unidade,ordem,data_inicio,data_fim,valor_inicial,valor_final,variacao_total_pct,retorno_anualizado_pct,volatilidade_anual_pct,drawdown_maximo_pct,correlacao_com_dolar
-Dólar (PTAX),dolar_ptax,BRL,1,2021-12-01,2026-12-01,5.6168,5.5686,-0.86,-0.17,13.47,-21.12,1.0
-Ouro em US$,ouro_usd,USD,2,2021-12-01,2026-12-01,1784.3,3627.7,103.31,15.25,19.49,-33.52,-0.2069
-Ouro em R$,ouro_brl,BRL,3,2021-12-01,2026-12-01,10022.06,20201.21,101.57,15.05,21.3,-26.99,0.4446
+Dólar (PTAX),dolar_ptax,BRL,1,2021-12-01,2026-12-07,5.6168,5.6706,0.96,0.19,13.47,-21.12,1.0
+Ouro em US$,ouro_usd,USD,2,2021-12-01,2026-12-07,1784.3,3812.8999,113.69,16.35,19.5,-33.52,-0.2051
+Ouro em R$,ouro_brl,BRL,3,2021-12-01,2026-12-07,10022.06,21621.43,115.74,16.57,21.33,-26.99,0.4454
